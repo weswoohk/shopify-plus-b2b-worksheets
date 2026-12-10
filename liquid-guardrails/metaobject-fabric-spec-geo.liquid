@@ -1,0 +1,38 @@
+{%- comment -%}
+  WESWOO Reference Snippet: Metaobject-driven Technical Specs & Fit Guardrail
+  Purpose: Surfaces quantifiable physical specs (GSM, compression, seam/fit rules)
+           as clean semantic <dl> HTML for both high-intent shoppers and AI search (GEO).
+  Full Guide: https://www.weswoo.com/en/guides/seo-geo/
+{%- endcomment -%}
+{%- assign spec = product.metafields.custom.fabric_spec.value -%}
+
+{%- if spec != blank -%}
+  <section class="ws-tech-spec" aria-label="Technical Product Specifications">
+    <dl class="ws-spec-grid">
+      {%- if spec.gsm_weight.value != blank -%}
+        <div class="ws-spec-row">
+          <dt>Fabric Weight</dt>
+          <dd>{{ spec.gsm_weight.value | escape }} gsm</dd>
+        </div>
+      {%- endif -%}
+      {%- if spec.compression_label.value != blank -%}
+        <div class="ws-spec-row">
+          <dt>Support &amp; Compression</dt>
+          <dd>{{ spec.compression_label.value | escape }} ({{ spec.compression_level.value | escape }}/5)</dd>
+        </div>
+      {%- endif -%}
+      {%- if spec.has_front_seam != blank -%}
+        <div class="ws-spec-row">
+          <dt>Front Seam</dt>
+          <dd>{% if spec.has_front_seam.value %}Standard Front Seam{% else %}No Front Seam{% endif %}</dd>
+        </div>
+      {%- endif -%}
+    </dl>
+
+    {%- if spec.between_size_rule.value != blank -%}
+      <p class="ws-size-guardrail">
+        <strong>Between Sizes?</strong> {{ spec.between_size_rule.value | escape }}
+      </p>
+    {%- endif -%}
+  </section>
+{%- endif -%}

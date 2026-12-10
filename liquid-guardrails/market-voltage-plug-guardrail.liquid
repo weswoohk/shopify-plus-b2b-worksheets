@@ -1,0 +1,21 @@
+{%- comment -%}
+  WESWOO Reference Snippet: Multi-Market Voltage & Plug Compatibility Guardrail
+  Purpose: Prevents cross-border appliance returns (120V US/CA vs 230V EU/DE/UK/AU)
+           by comparing localization.country.iso_code against variant metafields.
+  Multi-Market Guide: https://www.weswoo.com/en/guides/markets/localized-purchase-journey-review/
+{%- endcomment -%}
+{%- assign market_iso = localization.country.iso_code -%}
+{%- assign expected_voltage = '230V' -%}
+{%- if market_iso == 'US' or market_iso == 'CA' or market_iso == 'JP' -%}
+  {%- assign expected_voltage = '100-120V' -%}
+{%- endif -%}
+
+{%- assign selected_voltage = product.selected_or_first_available_variant.metafields.custom.rated_voltage.value -%}
+{%- if selected_voltage != blank and selected_voltage != expected_voltage -%}
+  <div class="ws-voltage-alert" role="status">
+    <strong>Regional Voltage Check ({{ market_iso }}):</strong>
+    The selected configuration is rated for <code>{{ selected_voltage | escape }}</code>,
+    while standard mains power in your browsing region is <code>{{ expected_voltage }}</code>.
+    Verify plug and transformer compatibility before checkout.
+  </div>
+{%- endif -%}

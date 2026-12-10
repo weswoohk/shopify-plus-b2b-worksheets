@@ -1,0 +1,27 @@
+# WESWOO Read-Only Audit Query: Multi-Location Inventory States Reconciliation
+# Companion Guide: https://www.weswoo.com/en/guides/markets/inventory-location-review/
+# Purpose: Separate available, committed, incoming, and reserved stock for a SKU after ERP import.
+
+query InspectSkuInventoryByLocation($skuQuery: String!) {
+  inventoryItems(first: 10, query: $skuQuery) {
+    nodes {
+      id
+      sku
+      tracked
+      inventoryLevels(first: 20) {
+        nodes {
+          id
+          location {
+            id
+            name
+            fulfillsOnlineOrders
+          }
+          quantities(names: ["available", "committed", "on_hand", "incoming", "reserved"]) {
+            name
+            quantity
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  WESWOO Reference Snippet: Collection Card Quick-Size Bar with Server-Side Stock Guard
+  Purpose: Exposes real variant availability on PLP cards without client-side stock race bugs.
+  Interactive UI Effects Library: https://www.weswoo.com/en/guides/effects/
+{%- endcomment -%}
+<div class="ws-quick-sizes" data-product-id="{{ product.id }}" role="group" aria-label="Quick add size options">
+  {%- for variant in product.variants -%}
+    <button
+      type="button"
+      class="ws-size-btn{% unless variant.available %} is-sold-out{% endunless %}"
+      data-variant-id="{{ variant.id }}"
+      data-variant-price="{{ variant.price }}"
+      {% unless variant.available %}disabled aria-disabled="true"{% endunless %}
+    >
+      {{ variant.option1 | escape }}
+    </button>
+  {%- endfor -%}
+</div>

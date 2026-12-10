@@ -1,0 +1,39 @@
+# WESWOO Read-Only Audit Query: Shopify Plus B2B Company Location & Catalog Pricing Inspection
+# Companion Guide: https://www.weswoo.com/en/guides/b2b/quote-to-order-review/
+# Purpose: Inspect why an approved B2B buyer still sees retail or stale catalog pricing.
+
+query AuditB2BCompanyLocationCatalogs($companyId: ID!) {
+  company(id: $companyId) {
+    id
+    name
+    locations(first: 20) {
+      nodes {
+        id
+        name
+        currency
+        buyerExperienceConfiguration {
+          checkoutToDraft
+          editableShippingAddress
+          paymentTermsTemplate {
+            id
+            name
+            paymentTermsType
+            dueInDays
+          }
+        }
+        catalogs(first: 10) {
+          nodes {
+            id
+            title
+            status
+            priceList {
+              id
+              name
+              currency
+            }
+          }
+        }
+      }
+    }
+  }
+}
