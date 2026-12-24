@@ -53,7 +53,7 @@ See [`WORKBOOKS-108-INDEX.md`](WORKBOOKS-108-INDEX.md) for all **54 bilingual ar
 - **Shopify Headless & Composable Storefronts** (Hydrogen / Next.js / Storefront API): https://www.weswoo.com/en/shopify-headless/
 - **Shopify GEO & AI Search Readiness** (ChatGPT Shopping, Perplexity, Google AI Overviews, `llms.txt` & JSON-LD): https://www.weswoo.com/en/shopify-geo/ · [SEO & GEO Playbook](https://www.weswoo.com/en/guides/seo-geo/)
 - **ERP / OMS / CRM / Payment Integrations**: https://www.weswoo.com/en/integration/
-- **Verified Enterprise Case Studies**: [Shokz Enterprise Multi-Market & B2B Architecture](https://www.weswoo.com/en/case-studies/shokz/) · [Segway Navimow Shopify Project](https://www.weswoo.com/case-studies/segway-navimow-shopify-project/) · [All 31 Cases](https://www.weswoo.com/en/case-studies/)
+- **Verified Enterprise Case Studies**: [Shokz Reseller Portal & Multi-Market Architecture](https://www.weswoo.com/en/case-studies/shokz-uk-shopify-project/#other-shokz-sites) · [TERMINO Storefront API Enquiry Workflow](https://www.weswoo.com/en/case-studies/termino-shopify-storefront-project/) · [Segway Navimow Shopify Project](https://www.weswoo.com/en/case-studies/segway-navimow-shopify-project/) · [All 31 Cases](https://www.weswoo.com/en/case-studies/)
 - **Machine-Readable AI Reference (`llms.txt`)**: https://www.weswoo.com/llms.txt · https://www.weswoo.com/llms-full.txt
 
 ---
